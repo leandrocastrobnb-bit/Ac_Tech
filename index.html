@@ -228,44 +228,541 @@ const SERVICOS = [
 const PRECOS = {
 
   // ---------- Apple ----------
-  "iPhone XR":              { tampa: 250,  tela: 200,  bateria: 180 },
-  "iPhone XS":              { tampa: 250,  tela: null,  bateria: null },
-  "iPhone XS Max":          { tampa: 260,  tela: null,  bateria: null },
-  "iPhone 11":              { tampa: 250,  tela: null,  bateria: null },
-  "iPhone 11 Pro":          { tampa: 280,  tela: null,  bateria: null },
-  "iPhone 11 Pro Max":      { tampa: 280,  tela: null,  bateria: null },
-  "iPhone SE (2ª geração)": { tampa: null, tela: null,  bateria: null },
-  "iPhone 12 mini":         { tampa: null, tela: null,  bateria: null },
-  "iPhone 12":              { tampa: 280,  tela: null,  bateria: null },
-  "iPhone 12 Pro":          { tampa: null, tela: null,  bateria: null },
-  "iPhone 12 Pro Max":      { tampa: 290,  tela: null,  bateria: null },
-  "iPhone 13 mini":         { tampa: null, tela: null,  bateria: null },
-  "iPhone 13":              { tampa: 300,  tela: null,  bateria: null },
-  "iPhone 13 Pro":          { tampa: 300,  tela: null,  bateria: null },
-  "iPhone 13 Pro Max":      { tampa: 330,  tela: null,  bateria: null },
-  "iPhone SE (3ª geração)": { tampa: null, tela: null,  bateria: null },
-  "iPhone 14":              { tampa: 300,  tela: null,  bateria: null },
-  "iPhone 14 Plus":         { tampa: null, tela: null,  bateria: null },
-  "iPhone 14 Pro":          { tampa: 350,  tela: null,  bateria: null },
-  "iPhone 14 Pro Max":      { tampa: 390,  tela: null,  bateria: null },
-  "iPhone 15":              { tampa: 350,  tela: null,  bateria: null },
-  "iPhone 15 Plus":         { tampa: null, tela: null,  bateria: null },
-  "iPhone 15 Pro":          { tampa: 350,  tela: null,  bateria: null },
-  "iPhone 15 Pro Max":      { tampa: 390,  tela: null,  bateria: null },
-  "iPhone 16":              { tampa: 390,  tela: null,  bateria: null },
-  "iPhone 16 Plus":         { tampa: null, tela: null,  bateria: null },
-  "iPhone 16e":             { tampa: 390,  tela: null,  bateria: null },
-  "iPhone 16 Pro":          { tampa: 400,  tela: null,  bateria: null },
-  "iPhone 16 Pro Max":      { tampa: 480,  tela: null,  bateria: null },
-  "iPhone 17":              { tampa: 390,  tela: null,  bateria: null },
-  "iPhone 17e":             { tampa: 390,  tela: null,  bateria: null },
-  "iPhone Air":             { tampa: 500,  tela: null,  bateria: null },
-  "iPhone 17 Pro":          { tampa: 450,  tela: null,  bateria: null },
-  "iPhone 17 Pro Max":      { tampa: 550,  tela: null,  bateria: null },
+  "iPhone 7":                { tampa: null, tela: 220, bateria: null },
+  "iPhone X":                { tampa: null, tela: [ ["Incell", 250] ], bateria: null },
+  "iPhone XR":               { tampa: 250,  tela: 230, bateria: 180 },
+  "iPhone XS":               { tampa: 250,  tela: [ ["FHD", 260] ], bateria: null },
+  "iPhone XS Max":           { tampa: 260,  tela: null, bateria: null },
+  "iPhone 11":               { tampa: 250,  tela: 240, bateria: null },
+  "iPhone 11 Pro":           { tampa: 280,  tela: [ ["Incell", 260] ], bateria: 290 },
+  "iPhone 11 Pro Max":       { tampa: 280,  tela: [ ["OLED Soft", 530], ["OLED", 460], ["Incell", 270] ], bateria: 270 },
+  "iPhone SE (2ª geração)": { tampa: null, tela: null, bateria: null },
+  "iPhone 12 mini":          { tampa: null, tela: null, bateria: null },
+  "iPhone 12":               { tampa: 280,  tela: [ ["OLED Soft", 550], ["Incell", 270] ], bateria: null },
+  "iPhone 12 Pro":           { tampa: null, tela: [ ["OLED Soft", 550], ["Incell", 270] ], bateria: null },
+  "iPhone 12 Pro Max":       { tampa: 290,  tela: [ ["OLED Soft", 610], ["Incell", 290] ], bateria: 270 },
+  "iPhone 13 mini":          { tampa: null, tela: null, bateria: null },
+  "iPhone 13":               { tampa: 300,  tela: [ ["OLED Soft", 550], ["OLED", 460] ], bateria: null },
+  "iPhone 13 Pro":           { tampa: 300,  tela: [ ["OLED Soft", 610], ["OLED", 530], ["Incell", 340] ], bateria: null },
+  "iPhone 13 Pro Max":       { tampa: 330,  tela: [ ["OLED Soft", 660], ["Incell", 350] ], bateria: null },
+  "iPhone SE (3ª geração)": { tampa: null, tela: null, bateria: null },
+  "iPhone 14":               { tampa: 300,  tela: [ ["OLED Soft", 570], ["Incell", 330] ], bateria: null },
+  "iPhone 14 Plus":          { tampa: null, tela: null, bateria: null },
+  "iPhone 14 Pro":           { tampa: 350,  tela: [ ["OLED Soft", 650], ["Incell", 330] ], bateria: null },
+  "iPhone 14 Pro Max":       { tampa: 390,  tela: [ ["Incell", 370] ], bateria: null },
+  "iPhone 15":               { tampa: 350,  tela: [ ["OLED Soft", 650] ], bateria: null },
+  "iPhone 15 Plus":          { tampa: null, tela: null, bateria: null },
+  "iPhone 15 Pro":           { tampa: 350,  tela: [ ["Incell", 350] ], bateria: null },
+  "iPhone 15 Pro Max":       { tampa: 390,  tela: [ ["OLED Soft", 690], ["Incell", 410] ], bateria: null },
+  "iPhone 16":               { tampa: 390,  tela: null, bateria: null },
+  "iPhone 16 Plus":          { tampa: null, tela: null, bateria: null },
+  "iPhone 16e":              { tampa: 390,  tela: null, bateria: null },
+  "iPhone 16 Pro":           { tampa: 400,  tela: null, bateria: null },
+  "iPhone 16 Pro Max":       { tampa: 480,  tela: null, bateria: null },
+  "iPhone 17":               { tampa: 390,  tela: null, bateria: null },
+  "iPhone 17e":              { tampa: 390,  tela: null, bateria: null },
+  "iPhone Air":              { tampa: 500,  tela: null, bateria: null },
+  "iPhone 17 Pro":           { tampa: 450,  tela: null, bateria: null },
+  "iPhone 17 Pro Max":       { tampa: 550,  tela: null, bateria: null },
+
+  // ---------- Samsung ----------
+  "Samsung Galaxy A01": {
+    tela:      [ ["Com aro", 210], ["Sem aro", 180] ]
+  },
+  "Samsung Galaxy A02": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 180] ],
+    conector:  [ ["Placa de carga", 100] ]
+  },
+  "Samsung Galaxy A02s": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 180] ]
+  },
+  "Samsung Galaxy A03": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 180] ],
+    conector:  [ ["Placa de carga", 110] ]
+  },
+  "Samsung Galaxy A03 Core": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 180] ]
+  },
+  "Samsung Galaxy A03s": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 180] ]
+  },
+  "Samsung Galaxy A04e": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 180] ]
+  },
+  "Samsung Galaxy A04s": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 190] ]
+  },
+  "Samsung Galaxy A05": {
+    tela:      [ ["Com aro", 240], ["Sem aro", 210] ]
+  },
+  "Samsung Galaxy A05s": {
+    tela:      [ ["Com aro", 240], ["Sem aro", 210] ]
+  },
+  "Samsung Galaxy A06": {
+    tela:      [ ["4G · Com aro", 230], ["4G · Sem aro", 200] ]
+  },
+  "Samsung Galaxy A07": {
+    tela:      [ ["Com aro", 250], ["Sem aro", 210] ]
+  },
+  "Samsung Galaxy A5 (2017)": {
+    tela:      [ ["Original sem aro", 270] ]
+  },
+  "Samsung Galaxy A10": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 190] ],
+    conector:  [ ["Placa de carga", 100] ]
+  },
+  "Samsung Galaxy A11": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 200] ]
+  },
+  "Samsung Galaxy A12": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 180] ],
+    bateria:   180
+  },
+  "Samsung Galaxy A13": {
+    tela:      [ ["4G · Com aro", 230], ["4G · Sem aro", 210], ["5G · Com aro", 230], ["5G · Sem aro", 190] ],
+    conector:  [ ["5G · Placa de carga", 100] ]
+  },
+  "Samsung Galaxy A14": {
+    tela:      [ ["5G · Com aro", 230], ["5G · Sem aro", 200] ]
+  },
+  "Samsung Galaxy A15": {
+    tela:      [ ["OLED com aro", 460], ["OLED sem aro", 450], ["Incell sem aro", 210] ]
+  },
+  "Samsung Galaxy A16": {
+    tela:      [ ["4G · OLED com aro", 460], ["4G · OLED sem aro", 420], ["4G · Incell com aro", 250], ["5G · OLED com aro", 490] ]
+  },
+  "Samsung Galaxy A17": {
+    tela:      [ ["OLED com aro", 460], ["OLED sem aro", 420] ]
+  },
+  "Samsung Galaxy A20": {
+    tela:      [ ["OLED com aro", 370], ["Incell com aro", 240] ],
+    conector:  [ ["Placa de carga", 100] ]
+  },
+  "Samsung Galaxy A20s": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 200] ]
+  },
+  "Samsung Galaxy A21s": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 200] ]
+  },
+  "Samsung Galaxy A22": {
+    tela:      [ ["4G · OLED com aro", 380], ["4G · Incell com aro", 240], ["5G · Com aro", 250], ["5G · Sem aro", 200] ]
+  },
+  "Samsung Galaxy A23": {
+    tela:      [ ["4G · Com aro", 240], ["4G · Sem aro", 210], ["5G · Com aro", 240], ["5G · Sem aro", 200] ],
+    conector:  [ ["4G · Placa de carga", 140] ]
+  },
+  "Samsung Galaxy A24": {
+    tela:      [ ["OLED com aro", 440], ["Incell com aro", 260] ],
+    conector:  [ ["Placa de carga", 100] ]
+  },
+  "Samsung Galaxy A25": {
+    tela:      [ ["OLED com aro", 449.98], ["Incell com aro", 250] ]
+  },
+  "Samsung Galaxy A26": {
+    tela:      [ ["OLED sem aro", 420] ]
+  },
+  "Samsung Galaxy A30": {
+    tela:      [ ["OLED com aro", 370], ["Incell com aro", 240] ]
+  },
+  "Samsung Galaxy A30s": {
+    tela:      [ ["Incell com aro", 240] ]
+  },
+  "Samsung Galaxy A31": {
+    tela:      [ ["OLED com aro", 390], ["Incell com aro", 250] ]
+  },
+  "Samsung Galaxy A32": {
+    tela:      [ ["4G · OLED com aro", 380], ["4G · Incell com aro", 250], ["5G · Com aro", 240], ["5G · Sem aro", 180] ]
+  },
+  "Samsung Galaxy A33 5G": {
+    tela:      [ ["OLED com aro", 420], ["Incell com aro", 310] ]
+  },
+  "Samsung Galaxy A34 5G": {
+    tela:      [ ["OLED com aro", 460], ["Incell com aro", 270] ]
+  },
+  "Samsung Galaxy A35 5G": {
+    tela:      [ ["OLED com aro", 410], ["Incell com aro", 310] ]
+  },
+  "Samsung Galaxy A50": {
+    tela:      [ ["OLED com aro", 370], ["Incell com aro", 240] ]
+  },
+  "Samsung Galaxy A51": {
+    tela:      [ ["OLED com aro", 380], ["Incell com aro", 250] ]
+  },
+  "Samsung Galaxy A52": {
+    tela:      [ ["OLED com aro", 430], ["Incell com aro", 260] ]
+  },
+  "Samsung Galaxy A52s 5G": {
+    tela:      [ ["OLED com aro", 430], ["Incell com aro", 260] ]
+  },
+  "Samsung Galaxy A54 5G": {
+    tela:      [ ["OLED com aro", 450], ["Incell com aro", 290] ]
+  },
+  "Samsung Galaxy A55 5G": {
+    tela:      [ ["OLED com aro", 530] ]
+  },
+  "Samsung Galaxy A71": {
+    tela:      [ ["OLED com aro", 380], ["Incell com aro", 270] ]
+  },
+  "Samsung Galaxy A72": {
+    tela:      [ ["Incell com aro", 270] ],
+    conector:  [ ["Placa de carga", 190] ]
+  },
+  "Samsung Galaxy A73 5G": {
+    tela:      [ ["Incell com aro", 310] ]
+  },
+  "Samsung Galaxy J4+": {
+    tela:      180
+  },
+  "Samsung Galaxy M10": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 190] ],
+    conector:  [ ["Placa de carga", 100] ]
+  },
+  "Samsung Galaxy M12": {
+    tela:      [ ["Sem aro", 180] ]
+  },
+  "Samsung Galaxy M32": {
+    tela:      [ ["OLED com aro", 390] ]
+  },
+  "Samsung Galaxy M52 5G": {
+    tela:      [ ["Incell com aro", 280] ]
+  },
+  "Samsung Galaxy Note10": {
+    tela:      [ ["Nacional com aro", 2030] ]
+  },
+  "Samsung Galaxy S20 FE": {
+    tela:      [ ["OLED com aro", 450], ["Incell com aro", 290] ]
+  },
+  "Samsung Galaxy S21 FE": {
+    tela:      [ ["OLED com aro", 490] ]
+  },
+
+  // ---------- Xiaomi ----------
+  "Xiaomi Mi 11 Lite": {
+    tela:      [ ["OLED com aro", 690] ]
+  },
+
+  // ---------- Realme ----------
+  "Realme C3": {
+    tela:      [ ["Com aro", 250] ]
+  },
+  "Realme C53": {
+    tela:      [ ["Com aro", 240], ["Sem aro", 200] ]
+  },
+  "Realme C55": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 200] ]
+  },
+  "Realme C61": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 200] ]
+  },
+  "Realme C65": {
+    tela:      [ ["Com aro", 240], ["Sem aro", 210] ]
+  },
+  "Realme C67": {
+    tela:      [ ["Com aro", 260], ["Sem aro", 200] ]
+  },
+  "Realme C71": {
+    tela:      [ ["Com aro", 240] ]
+  },
+  "Realme C73": {
+    tela:      [ ["Com aro", 250], ["Sem aro", 200] ]
+  },
+  "Realme C75": {
+    tela:      [ ["Com aro", 250], ["Sem aro", 210] ]
+  },
+  "Realme C75X": {
+    tela:      [ ["Com aro", 250], ["Sem aro", 200] ]
+  },
+  "Realme Note 50": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 200] ]
+  },
+  "Realme Note 60": {
+    tela:      [ ["Com aro", 240], ["Sem aro", 200] ]
+  },
+  "Realme Note 70": {
+    tela:      [ ["Com aro", 250] ]
+  },
+
+  // ---------- Redmi ----------
+  "Redmi 7A": {
+    tela:      [ ["Com aro", 250] ]
+  },
+  "Redmi 9A": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 200] ],
+    bateria:   210
+  },
+  "Redmi 9C": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 200] ],
+    bateria:   210
+  },
+  "Redmi 9T": {
+    tela:      [ ["Com aro", 260] ],
+    bateria:   200
+  },
+  "Redmi 10": {
+    tela:      [ ["Sem aro", 220] ]
+  },
+  "Redmi 10 5G": {
+    tela:      [ ["Sem aro", 220] ]
+  },
+  "Redmi 10A": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 200] ],
+    bateria:   210
+  },
+  "Redmi 12": {
+    tela:      [ ["Com aro", 250], ["Sem aro", 210] ]
+  },
+  "Redmi 12C": {
+    tela:      [ ["Sem aro", 200] ]
+  },
+  "Redmi 13": {
+    tela:      [ ["Com aro", 250], ["Sem aro", 210] ]
+  },
+  "Redmi 13C": {
+    tela:      [ ["Com aro", 240], ["Sem aro", 200] ]
+  },
+  "Redmi 14C": {
+    tela:      [ ["Com aro", 240], ["Sem aro", 200] ]
+  },
+  "Redmi 15C": {
+    tela:      [ ["Sem aro", 220] ]
+  },
+  "Redmi A3": {
+    tela:      [ ["Com aro", 250], ["Sem aro", 230] ]
+  },
+  "Redmi Note 8": {
+    tela:      [ ["Com aro", 250], ["Sem aro", 200] ]
+  },
+  "Redmi Note 9": {
+    tela:      [ ["Com aro", 240], ["Sem aro", 200] ]
+  },
+  "Redmi Note 9S": {
+    tela:      [ ["Com aro", 270], ["Sem aro", 210] ]
+  },
+  "Redmi Note 10": {
+    tela:      [ ["OLED com aro", 390], ["OLED sem aro", 350], ["Incell com aro", 240] ]
+  },
+  "Redmi Note 10 5G": {
+    tela:      [ ["Com aro", 260] ],
+    bateria:   200
+  },
+  "Redmi Note 10 Prime": {
+    tela:      [ ["OLED sem aro", 390] ]
+  },
+  "Redmi Note 10S": {
+    tela:      [ ["OLED com aro", 390], ["OLED sem aro", 350], ["Incell com aro", 240] ]
+  },
+  "Redmi Note 10 Pro": {
+    tela:      [ ["OLED sem aro", 390] ]
+  },
+  "Redmi Note 10 Pro Max": {
+    tela:      [ ["OLED sem aro", 390] ]
+  },
+  "Redmi Note 11": {
+    tela:      [ ["OLED com aro", 440], ["OLED sem aro", 390], ["Incell com aro", 240] ]
+  },
+  "Redmi Note 11S": {
+    tela:      [ ["OLED com aro", 440], ["OLED sem aro", 390], ["Incell com aro", 240] ]
+  },
+  "Redmi Note 11 Pro": {
+    tela:      [ ["OLED sem aro", 390] ]
+  },
+  "Redmi Note 12": {
+    tela:      [ ["OLED com aro", 440], ["OLED sem aro", 350], ["Incell com aro", 250] ]
+  },
+  "Redmi Note 12 5G": {
+    tela:      [ ["OLED sem aro", 390] ]
+  },
+  "Redmi Note 12S": {
+    tela:      [ ["OLED com aro", 400], ["OLED sem aro", 390], ["Incell com aro", 240] ]
+  },
+  "Redmi Note 13": {
+    tela:      [ ["OLED com aro", 440], ["OLED sem aro", 410], ["Incell com aro", 260] ]
+  },
+  "Redmi Note 14": {
+    tela:      [ ["OLED com aro", 460], ["Incell com aro", 260] ]
+  },
+
+  // ---------- Poco ----------
+  "Poco C3": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 200] ],
+    bateria:   210
+  },
+  "Poco C55": {
+    tela:      [ ["Sem aro", 200] ]
+  },
+  "Poco C71": {
+    tela:      [ ["Sem aro", 210] ]
+  },
+  "Poco C75": {
+    tela:      [ ["Com aro", 240], ["Sem aro", 210] ]
+  },
+  "Poco C85": {
+    tela:      [ ["Sem aro", 210] ]
+  },
+  "Poco M3": {
+    tela:      [ ["Com aro", 260], ["Sem aro", 210] ],
+    bateria:   200
+  },
+  "Poco M3 Pro": {
+    tela:      [ ["Com aro", 260] ]
+  },
+  "Poco M4": {
+    tela:      [ ["Sem aro", 220] ]
+  },
+  "Poco M4 Pro": {
+    tela:      [ ["OLED com aro", 440], ["OLED sem aro", 390], ["Incell com aro", 240] ]
+  },
+  "Poco M5": {
+    tela:      [ ["Sem aro", 220] ]
+  },
+  "Poco M6 Pro": {
+    tela:      [ ["Com aro", 250], ["Sem aro", 210] ]
+  },
+  "Poco X3": {
+    tela:      [ ["Sem aro", 210] ]
+  },
+  "Poco X3 Pro": {
+    tela:      [ ["Sem aro", 210] ]
+  },
+  "Poco X4 Pro": {
+    tela:      [ ["OLED sem aro", 390] ]
+  },
+
+  // ---------- Infinix ----------
+  "Infinix Smart 8": {
+    tela:      [ ["Com aro", 240], ["Sem aro", 200] ]
+  },
+  "Infinix Smart 9": {
+    tela:      [ ["Sem aro", 210] ]
+  },
+  "Infinix Hot 50 5G": {
+    tela:      [ ["Sem aro", 210] ]
+  },
+  "Infinix Hot 50i": {
+    tela:      [ ["Sem aro", 210] ]
+  },
 
   // ---------- Motorola ----------
+  "Motorola Moto E7": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 200] ]
+  },
+  "Motorola Moto E7 Plus": {
+    tela:      [ ["Com aro", 240], ["Sem aro", 200] ]
+  },
+  "Motorola Moto E7 Power": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 200] ]
+  },
+  "Motorola Moto E20": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 190] ]
+  },
+  "Motorola Moto E22": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 190] ]
+  },
+  "Motorola Moto E32": {
+    tela:      [ ["Sem aro", 200] ]
+  },
+  "Motorola Moto E40": {
+    tela:      [ ["Com aro", 250] ]
+  },
+  "Motorola Moto E13": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 200] ]
+  },
+  "Motorola Moto G8 Power Lite": {
+    tela:      [ ["Com aro", 220], ["Sem aro", 200] ]
+  },
+  "Motorola Moto G8 Play": {
+    tela:      [ ["Com aro", 260], ["Sem aro", 200] ]
+  },
+  "Motorola Moto G9 Play": {
+    tela:      [ ["Com aro", 240], ["Sem aro", 200] ]
+  },
+  "Motorola Moto G10": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 190] ]
+  },
+  "Motorola Moto G13": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 200] ]
+  },
+  "Motorola Moto G20": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 190] ]
+  },
+  "Motorola Moto G23": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 200] ]
+  },
+  "Motorola Moto G30": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 190] ]
+  },
+  "Motorola Moto G31": {
+    tela:      [ ["OLED com aro", 430], ["Incell com aro", 250] ]
+  },
+  "Motorola Moto G60": {
+    tela:      [ ["Sem aro", 210] ]
+  },
+  "Motorola Moto G60S": {
+    tela:      [ ["Com aro", 240], ["Sem aro", 210] ]
+  },
+  "Motorola Moto G71 5G": {
+    tela:      [ ["OLED com aro", 410], ["Incell com aro", 240] ]
+  },
+  "Motorola Moto G22": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 200] ]
+  },
+  "Motorola Moto G32": {
+    tela:      [ ["Com aro", 250], ["Sem aro", 200] ]
+  },
+  "Motorola Moto G52": {
+    tela:      [ ["OLED com aro", 410], ["OLED sem aro", 400], ["Incell com aro", 250] ]
+  },
+  "Motorola Moto G53 5G": {
+    tela:      [ ["Com aro", 230] ]
+  },
+  "Motorola Moto G54 5G": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 200] ]
+  },
+  "Motorola Moto G62 5G": {
+    tela:      [ ["Com aro", 240] ]
+  },
+  "Motorola Moto G73 5G": {
+    tela:      [ ["Sem aro", 200] ]
+  },
+  "Motorola Moto G84 5G": {
+    tela:      [ ["Incell com aro", 260] ]
+  },
+  "Motorola Moto G04": {
+    tela:      [ ["Com aro", 240], ["Sem aro", 200] ]
+  },
+  "Motorola Moto G05": {
+    tela:      [ ["Com aro", 240], ["Sem aro", 200] ]
+  },
+  "Motorola Moto G14": {
+    tela:      [ ["Com aro", 240], ["Sem aro", 200] ]
+  },
+  "Motorola Moto G15": {
+    tela:      [ ["Com aro", 240], ["Sem aro", 200] ]
+  },
+  "Motorola Moto G24": {
+    tela:      [ ["Com aro", 240], ["Sem aro", 210] ]
+  },
+  "Motorola Moto G34 5G": {
+    tela:      [ ["Com aro", 230], ["Sem aro", 200] ]
+  },
+  "Motorola Moto G35 5G": {
+    tela:      [ ["Com aro", 250], ["Sem aro", 200] ]
+  },
+  "Motorola Moto G06": {
+    tela:      [ ["Com aro", 250], ["Sem aro", 210] ]
+  },
+  "Motorola Edge 40 Neo": {
+    tela:      [ ["OLED sem aro", 460] ]
+  },
+  "Motorola Edge 40": {
+    tela:      [ ["OLED sem aro", 460] ]
+  },
+  "Motorola One": {
+    tela:      [ ["Sem aro", 210] ],
+    conector:  [ ["Placa de carga", 100] ]
+  },
   "Motorola Edge 30": {
-    tela:      [ ["NAC SOFT S/A", 490], ["Diamonds sem aro OLED", 380], ["Flex sub LCD", 150] ],
+    tela:      [ ["NAC SOFT S/A", 490], ["OLED sem aro", 400], ["Flex sub LCD", 150] ],
     bateria:   [ ["ND40 · VEZR", 190] ],
     conector:  [ ["Similar", 110] ],
     camera:    80,
@@ -308,17 +805,18 @@ const OUTROS_REPAROS = [
 // Cada marca é uma lista de modelos. Para ADICIONAR um modelo: escreva o nome entre aspas e vírgula.
 // Para REMOVER: apague o nome. Para criar uma MARCA nova: copie um bloco inteiro (Marca:[ ... ]).
 const MODELOS = {
- Apple:["iPhone XR","iPhone XS","iPhone XS Max","iPhone 11","iPhone 11 Pro","iPhone 11 Pro Max","iPhone SE (2ª geração)","iPhone 12 mini","iPhone 12","iPhone 12 Pro","iPhone 12 Pro Max","iPhone 13 mini","iPhone 13","iPhone 13 Pro","iPhone 13 Pro Max","iPhone SE (3ª geração)","iPhone 14","iPhone 14 Plus","iPhone 14 Pro","iPhone 14 Pro Max","iPhone 15","iPhone 15 Plus","iPhone 15 Pro","iPhone 15 Pro Max","iPhone 16","iPhone 16 Plus","iPhone 16e","iPhone 16 Pro","iPhone 16 Pro Max","iPhone 17","iPhone 17e","iPhone Air","iPhone 17 Pro","iPhone 17 Pro Max"],
+ Apple:["iPhone 7","iPhone X","iPhone XR","iPhone XS","iPhone XS Max","iPhone 11","iPhone 11 Pro","iPhone 11 Pro Max","iPhone SE (2ª geração)","iPhone 12 mini","iPhone 12","iPhone 12 Pro","iPhone 12 Pro Max","iPhone 13 mini","iPhone 13","iPhone 13 Pro","iPhone 13 Pro Max","iPhone SE (3ª geração)","iPhone 14","iPhone 14 Plus","iPhone 14 Pro","iPhone 14 Pro Max","iPhone 15","iPhone 15 Plus","iPhone 15 Pro","iPhone 15 Pro Max","iPhone 16","iPhone 16 Plus","iPhone 16e","iPhone 16 Pro","iPhone 16 Pro Max","iPhone 17","iPhone 17e","iPhone Air","iPhone 17 Pro","iPhone 17 Pro Max"],
  Samsung:[
   "Galaxy A01","Galaxy A01 Core","Galaxy A02","Galaxy A02s","Galaxy A03","Galaxy A03 Core","Galaxy A03s","Galaxy A04","Galaxy A04e","Galaxy A04s","Galaxy A05","Galaxy A05s","Galaxy A06","Galaxy A07",
-  "Galaxy A10s","Galaxy A11","Galaxy A12","Galaxy A13","Galaxy A14","Galaxy A15","Galaxy A16","Galaxy A17",
-  "Galaxy A20s","Galaxy A21s","Galaxy A22","Galaxy A23","Galaxy A24","Galaxy A25","Galaxy A26",
-  "Galaxy A30s","Galaxy A31","Galaxy A32","Galaxy A33 5G","Galaxy A34 5G","Galaxy A35 5G","Galaxy A36 5G",
+  "Galaxy A5 (2017)","Galaxy A10","Galaxy A10s","Galaxy A11","Galaxy A12","Galaxy A13","Galaxy A14","Galaxy A15","Galaxy A16","Galaxy A17",
+  "Galaxy A20","Galaxy A20s","Galaxy A21s","Galaxy A22","Galaxy A23","Galaxy A24","Galaxy A25","Galaxy A26",
+  "Galaxy A30","Galaxy A30s","Galaxy A31","Galaxy A32","Galaxy A33 5G","Galaxy A34 5G","Galaxy A35 5G","Galaxy A36 5G",
   "Galaxy A50","Galaxy A51","Galaxy A52","Galaxy A52 5G","Galaxy A52s 5G","Galaxy A53 5G","Galaxy A54 5G","Galaxy A55 5G","Galaxy A56 5G",
   "Galaxy A70","Galaxy A71","Galaxy A72","Galaxy A73 5G",
-  "Galaxy M11","Galaxy M12","Galaxy M21","Galaxy M22","Galaxy M23 5G","Galaxy M31","Galaxy M32","Galaxy M33 5G","Galaxy M34 5G","Galaxy M35 5G",
+  "Galaxy J4+",
+  "Galaxy M10","Galaxy M11","Galaxy M12","Galaxy M21","Galaxy M22","Galaxy M23 5G","Galaxy M31","Galaxy M32","Galaxy M33 5G","Galaxy M34 5G","Galaxy M35 5G",
   "Galaxy M51","Galaxy M52 5G","Galaxy M53 5G","Galaxy M54 5G","Galaxy M55 5G","Galaxy M55s 5G","Galaxy M56 5G",
-  "Galaxy Note20","Galaxy Note20 Ultra",
+  "Galaxy Note10","Galaxy Note20","Galaxy Note20 Ultra",
   "Galaxy S20","Galaxy S20+","Galaxy S20 Ultra","Galaxy S20 FE",
   "Galaxy S21","Galaxy S21+","Galaxy S21 Ultra","Galaxy S21 FE",
   "Galaxy S22","Galaxy S22+","Galaxy S22 Ultra",
@@ -337,16 +835,16 @@ const MODELOS = {
   "15","15 Ultra","15T","15T Pro","17","17 Ultra"
  ],
  Realme:[
-  "C11 (2021)","C20","C21","C21Y","C25","C25s","C30","C30s","C31","C33","C35","C51","C53","C55","C61","C63","C65","C67","C75",
+  "C3","C11 (2021)","C20","C21","C21Y","C25","C25s","C30","C30s","C31","C33","C35","C51","C53","C55","C61","C63","C65","C67","C71","C73","C75","C75X","Note 50","Note 60","Note 70",
   "7","7 Pro","8","8 5G","8 Pro","9","9 5G","9 Pro+","10","10 Pro","10 Pro+",
   "11","11 Pro","11 Pro+","12","12+","12 Pro","12 Pro+","13","13+","13 Pro","14 5G","14 Pro+","15","15 Pro",
   "GT Master Edition","GT 2","GT 2 Pro","GT 3","GT 5 Pro","GT 6","GT 7 Pro",
   "Narzo 30","Narzo 50","Narzo 50A","Narzo 60","Narzo 70"
  ],
  Redmi:[
-  "9","9A","9C","9T","10","10A","10C","10 Prime","12","12C","13","13C","14C","15","15C",
+  "7A","9","9A","9C","9T","10","10 5G","10A","10C","10 Prime","12","12C","13","13C","14C","15","15C",
   "A1","A1+","A2","A2+","A3","A3x","A5",
-  "Note 9","Note 9S","Note 9 Pro","Note 10","Note 10S","Note 10 Pro","Note 10 Pro Max",
+  "Note 8","Note 9","Note 9S","Note 9 Pro","Note 10","Note 10 5G","Note 10 Prime","Note 10S","Note 10 Pro","Note 10 Pro Max",
   "Note 11","Note 11S","Note 11 Pro","Note 11 Pro 5G","Note 12","Note 12 5G","Note 12S","Note 12 Pro","Note 12 Pro+",
   "Note 13","Note 13 5G","Note 13 Pro","Note 13 Pro 5G","Note 13 Pro+",
   "Note 14","Note 14 5G","Note 14 Pro","Note 14 Pro 5G","Note 14 Pro+",
@@ -357,9 +855,9 @@ const MODELOS = {
   "Velvet","Wing","V60 ThinQ"
  ],
  Motorola:[
-  "Moto E (2020)","Moto E6i","Moto E7","Moto E7 Plus","Moto E20","Moto E22","Moto E22i","Moto E32","Moto E32s","Moto E40","Moto E13","Moto E14","Moto E15","Moto E22s",
-  "Moto G8 Power Lite","Moto G8 Plus","Moto G9 Play","Moto G9 Plus","Moto G9 Power",
-  "Moto G10","Moto G20","Moto G30","Moto G31","Moto G41","Moto G50","Moto G60","Moto G71 5G","Moto G82 5G","Moto G100","Moto G200 5G",
+  "Moto E (2020)","Moto E6i","Moto E7","Moto E7 Plus","Moto E7 Power","Moto E20","Moto E22","Moto E22i","Moto E32","Moto E32s","Moto E40","Moto E13","Moto E14","Moto E15","Moto E22s",
+  "Moto G8 Power Lite","Moto G8 Plus","Moto G8 Play","Moto G9 Play","Moto G9 Plus","Moto G9 Power",
+  "Moto G10","Moto G13","Moto G20","Moto G23","Moto G30","Moto G31","Moto G41","Moto G50","Moto G60","Moto G60S","Moto G71 5G","Moto G82 5G","Moto G100","Moto G200 5G",
   "Moto G22","Moto G32","Moto G42","Moto G52","Moto G53 5G","Moto G54 5G","Moto G62 5G","Moto G72","Moto G73 5G","Moto G84 5G",
   "Moto G04","Moto G04s","Moto G05","Moto G14","Moto G15","Moto G24","Moto G24 Power","Moto G34 5G","Moto G35 5G","Moto G45 5G","Moto G55 5G","Moto G75 5G","Moto G85 5G",
   "Moto G06","Moto G06 Power","Moto G56 5G","Moto G86 5G",
@@ -367,7 +865,13 @@ const MODELOS = {
   "Edge 40 Neo","Edge 40","Edge 40 Pro",
   "Edge 50 Neo","Edge 50 Fusion","Edge 50 Pro","Edge 50 Ultra",
   "Edge 60 Fusion","Edge 60","Edge 60 Pro","Edge 60 Stylus",
-  "One Fusion","One Fusion+","One Hyper","One Vision"
+  "One","One Fusion","One Fusion+","One Hyper","One Vision"
+ ],
+ Poco:[
+  "C3","C55","C71","C75","C85","M3","M3 Pro","M4","M4 Pro","M5","M6 Pro","X3","X3 Pro","X4 Pro"
+ ],
+ Infinix:[
+  "Smart 8","Smart 9","Hot 50 5G","Hot 50i"
  ]
 };
 
